@@ -26,6 +26,24 @@ All notable changes to `@figuredout/ui-web` are documented here. The format foll
 ### Removed
 - The mascot image from `hybrid-mockup/`.
 
+## [0.2.6] - 2026-10-09
+
+### Changed
+- The toast's action button is 44px tall (`md`) by default; `ToastOptions.action` gains an optional
+  `size?: "sm" | "md"`. **Visual change:** every toast with an action grows 8px taller. The dismiss button is
+  unchanged (36px).
+
+## [0.2.5] - 2026-10-08
+
+### Fixed
+- `NumberField`'s input is 64px wide again. The width now lives on a `w-16 shrink-0` wrapper; consumers that
+  worked around it with `[&_input]:w-16` can drop the workaround.
+
+## [0.2.4] - 2026-10-08
+
+### Added
+- Icons `Phone`, `Camera` and `ArrowRight` in the `icons` entry.
+
 ## [0.2.3] - 2026-09-24
 
 ### Fixed
