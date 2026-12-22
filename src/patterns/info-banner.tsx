@@ -12,16 +12,14 @@ export interface InfoBannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   tone?: InfoBannerTone
 }
 
-/* Each tone gains a bar on its leading edge, so a stack of banners is scannable
- * by tone without any of them shouting — and so the tone is not carried by
- * colour alone. The bar is a left border on a rounded box, which curves into
- * the corners rather than being clipped by them. */
+/* Tone is the soft fill, the tinted ring and the icon. There is deliberately no
+ * leading-edge bar: the package draws no left accent borders. */
 const TONE_STYLES: Record<InfoBannerTone, string> = {
-  neutral: "border-l-edge-strong ring-edge bg-surface-raised text-fg",
-  info: "border-l-info ring-info/30 bg-info-soft text-info",
-  warning: "border-l-warning ring-warning/35 bg-warning-soft text-warning",
-  danger: "border-l-danger ring-danger/35 bg-danger-soft text-danger",
-  success: "border-l-success ring-success/35 bg-success-soft text-success",
+  neutral: "ring-edge bg-surface-raised text-fg",
+  info: "ring-info/30 bg-info-soft text-info",
+  warning: "ring-warning/35 bg-warning-soft text-warning",
+  danger: "ring-danger/35 bg-danger-soft text-danger",
+  success: "ring-success/35 bg-success-soft text-success",
 }
 
 /* A grid of icon | text | actions. From `sm` that is one row, and it renders
@@ -54,7 +52,7 @@ export function InfoBanner({
     <div
       role={tone === "danger" || tone === "warning" ? "alert" : "status"}
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 rounded-lg border-0 border-l-4 px-4 py-3 ring-1 ring-inset",
+        "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 rounded-lg border-0 px-4 py-3 ring-1 ring-inset",
         actions ? "gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]" : null,
         TONE_STYLES[tone],
         className,

@@ -111,3 +111,17 @@ describe("DashboardShell", () => {
     expect(sidebarHeader).toHaveClass("h-shell-bar")
   })
 })
+
+/* The package draws no left accent borders: the active item is its fill and colour. */
+describe("DashboardShell active item", () => {
+  it("draws no leading-edge bar", () => {
+    render(
+      <DashboardShell title="Workspace" activeItemId="orders" navItems={navItems}>
+        <div>Dashboard content</div>
+      </DashboardShell>,
+    )
+    const active = screen.getByRole("button", { name: "Orders" })
+    expect(active.className).toContain("bg-primary-soft")
+    expect(active.className).not.toMatch(/inset_\d+px_0/)
+  })
+})

@@ -46,7 +46,10 @@ tool under its own licence), use it; if not, skip this section.
    a label that instructs stays sentence-case semibold.
 4. **One duration and one curve**: `duration-normal` with `ease-standard`, `duration-fast` under 200ms.
 5. **One focus treatment**: a 4px `ring-focus-ring`.
-6. **Which surface something sits on is its meaning.** `surface-sunken` is a hole, `surface` rests,
+6. **No left accent borders.** Tone is a soft fill, a tinted hairline and an icon — never a bar on the leading
+   edge (`border-l-*`, an inset `Npx 0 0` shadow, or a `before:` stripe). `Card`, `InfoBanner`, `Table` row
+   tones and the `DashboardShell` active item all dropped theirs.
+7. **Which surface something sits on is its meaning.** `surface-sunken` is a hole, `surface` rests,
    `surface-raised` is lifted. Do not reach for a lighter surface to create emphasis.
 
 ## Working Style

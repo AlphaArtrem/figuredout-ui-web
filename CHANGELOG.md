@@ -17,6 +17,9 @@ All notable changes to `@figuredout/ui-web` are documented here. The format foll
 - Install from GitHub for now: `npm install github:AlphaArtrem/figuredout-ui-web`. The package is not on npm yet.
 - Docs moved into Storybook and project memory, and out of the npm tarball (`docs` removed from `files`).
 - The `hybrid-mockup/` hero uses a neutral inline SVG placeholder instead of an image.
+- **Visual change:** no component draws a left accent border any more. `InfoBanner` keeps its soft fill, tinted ring
+  and icon; `Card` tones tint the hairline; toned `Table` rows keep their wash; the active `DashboardShell` item keeps
+  its fill, colour and weight.
 
 ### Removed
 - The mascot image from `hybrid-mockup/`.

@@ -100,7 +100,7 @@ export function DashboardShell({
                 "flex min-h-10 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium transition duration-fast ease-standard",
                 "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:scale-[0.99]",
                 active
-                  ? "bg-primary-soft font-semibold text-primary shadow-[inset_3px_0_0_var(--color-primary)]"
+                  ? "bg-primary-soft font-semibold text-primary"
                   : "text-fg-muted hover:bg-surface-raised hover:text-fg",
                 item.disabled && "cursor-not-allowed opacity-45",
               )}

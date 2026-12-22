@@ -137,6 +137,7 @@ Soft Structuralism: warm neutrals, one desaturated teal accent, tinted shadows, 
 3. Mono uppercase captions name values; mono tabular figures are values.
 4. One duration and one curve (`duration-normal`, `ease-standard`).
 5. One focus ring.
+6. No left accent borders: tone is a fill, a tinted hairline and an icon.
 
 Also: no raw palette utilities (`gray-*`, `slate-*`, ...), no hex in feature code, no second accent, and status
 colours are reserved for status, never chart series.
