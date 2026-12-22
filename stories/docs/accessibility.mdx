@@ -1,8 +1,11 @@
-# Contrast report
+import { Meta } from "@storybook/addon-docs/blocks"
 
-Measured from `styles/tokens.css` with the WCAG 2.x relative-luminance formula. Regenerate after any token
-change — the script is short enough to keep in the PR description rather than the repo, and the numbers below
-are the ones that matter for review:
+<Meta title="Guides/Accessibility" />
+
+# Accessibility: contrast report
+
+Measured from `styles/tokens.css` with the WCAG 2.x relative-luminance formula. Re-measure after any token
+change with this script:
 
 ```js
 const lum = (rgb) => rgb.map(c => c / 255)

@@ -19,3 +19,7 @@ body {
 .docs-story {
   background: var(--color-bg);
 }
+
+:root {
+  --font-geist-sans: "Geist Variable";
+}

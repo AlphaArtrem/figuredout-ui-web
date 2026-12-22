@@ -1,0 +1,100 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { AIPrompt } from "../../.storybook/blocks/AIPrompt"
+
+<Meta title="Guides/Getting started" />
+
+# Getting started
+
+## Install
+
+The package is installed from GitHub for now (it is not on the npm registry yet). The `prepare` script builds
+it on install, so the first install takes a moment.
+
+```bash
+npm install github:AlphaArtrem/figuredout-ui-web
+```
+
+Peer dependencies you provide: React 18, ReactDOM 18, Tailwind CSS 3.4 and `next-themes`.
+
+## 1. Tokens
+
+Import the token stylesheet once, at the app root. It defines every colour, shadow, duration and font token
+for light and dark.
+
+```tsx
+import "@figuredout/ui-web/styles/tokens.css"
+```
+
+## 2. Tailwind preset and content glob
+
+```ts
+// tailwind.config.ts
+import uiPreset from "@figuredout/ui-web/tailwind-preset"
+
+export default {
+  presets: [uiPreset],
+  content: ["./src/**/*.{ts,tsx}", "./node_modules/@figuredout/ui-web/dist/**/*.{js,mjs}"],
+}
+```
+
+The `content` glob matters: without the `dist` entry, Tailwind never sees the package's own class names and
+every component renders unstyled.
+
+## 3. Theme provider
+
+Dark mode is a `.dark` class, driven by `next-themes`. `ThemeToggle` reads the same provider.
+
+```tsx
+import { ThemeProvider } from "next-themes"
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      {children}
+    </ThemeProvider>
+  )
+}
+```
+
+Wrap the app in `ToastProvider` too if you use `useToast`.
+
+## 4. Use it
+
+```tsx
+import { Button, PageBand, SeamGrid } from "@figuredout/ui-web"
+import { BarChart, categoricalColor } from "@figuredout/ui-web/charts"
+import { Gear } from "@figuredout/ui-web/icons"
+```
+
+## Using it outside Next.js
+
+The tokens read the fonts from `--font-geist-sans` and `--font-geist-mono`, which `next/font` sets in a Next
+app. Elsewhere, load a font yourself and point the variable at it; without that the system sans is used.
+
+```css
+@import "@fontsource-variable/geist";
+
+:root {
+  --font-geist-sans: "Geist Variable";
+}
+```
+
+## Prompts for your coding agent
+
+Copy one into your agent's chat. `COMPONENT_GUIDE.md` and `components.manifest.json` ship in the package, so an
+agent can read them from `node_modules/@figuredout/ui-web/`.
+
+<AIPrompt
+  title="Set up the package"
+  prompt={`Install @figuredout/ui-web from GitHub with "npm install github:AlphaArtrem/figuredout-ui-web". Import "@figuredout/ui-web/styles/tokens.css" once at the app root. Add the preset from "@figuredout/ui-web/tailwind-preset" to tailwind.config and add "./node_modules/@figuredout/ui-web/dist/**/*.{js,mjs}" to the content globs. Wrap the app in next-themes ThemeProvider with attribute="class". Then render a Button to confirm the styles load, in both light and dark.`}
+/>
+
+<AIPrompt
+  title="Build a screen"
+  prompt={`Build this screen using only components from @figuredout/ui-web. Read node_modules/@figuredout/ui-web/COMPONENT_GUIDE.md and components.manifest.json first and pick components from them rather than writing local button, form, table or overlay styling. Use semantic token classes only (bg-surface, text-fg-muted, ring-edge, shadow-raised): no hex colours, no raw palette utilities, no black shadows. Take icons from "@figuredout/ui-web/icons".`}
+/>
+
+<AIPrompt
+  title="Migrate an existing screen"
+  prompt={`Replace the hand-written UI on this page with components from @figuredout/ui-web. Keep behaviour and data fetching where they are; the components are presentational (props in, callbacks out). Read node_modules/@figuredout/ui-web/COMPONENT_GUIDE.md to choose the matching component for each element, and replace colours, borders and shadows with the semantic token classes.`}
+/>

@@ -2,11 +2,12 @@ import type { Preview } from "@storybook/react-vite"
 import { ThemeProvider } from "next-themes"
 import type { ReactNode } from "react"
 import { ToastProvider } from "../src/patterns/toast"
+import "@fontsource-variable/geist"
 import "./preview.css"
 
-function StoryShell({ children }: { children: ReactNode }) {
+function StoryShell({ children, theme }: { children: ReactNode; theme: string }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme="light" forcedTheme={theme} enableSystem={false}>
       <ToastProvider>
         <div className="min-h-screen bg-background p-6 text-fg md:p-10">
           <div className="mx-auto w-full max-w-5xl">{children}</div>
@@ -17,9 +18,24 @@ function StoryShell({ children }: { children: ReactNode }) {
 }
 
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: "Colour theme",
+      toolbar: {
+        title: "Theme",
+        icon: "circlehollow",
+        items: [
+          { value: "light", title: "Light", icon: "sun" },
+          { value: "dark", title: "Dark", icon: "moon" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: "light" },
   decorators: [
-    (Story) => (
-      <StoryShell>
+    (Story, context) => (
+      <StoryShell theme={context.globals.theme === "dark" ? "dark" : "light"}>
         <Story />
       </StoryShell>
     ),
@@ -49,6 +65,8 @@ const preview: Preview = {
       storySort: {
         order: [
           "Introduction",
+          "Guides",
+          ["Getting started", "Design rules", "Component guide", "Accessibility"],
           "Foundations",
           "Primitives",
           "Layout",
