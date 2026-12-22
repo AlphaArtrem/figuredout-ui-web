@@ -71,8 +71,10 @@ export function DashboardShell({
     <div className="flex h-full min-h-0 flex-col bg-surface text-fg">
       {/* `h-shell-bar`, as the top bar is: the two bottom hairlines are one line
        * across the shell. They used to be `min-h-16` here and `min-h-14` there,
-       * 8 px apart. */}
-      <div className="flex h-shell-bar shrink-0 items-center gap-3 border-b border-edge px-4">
+       * 8 px apart. `py-3` keeps the title off the top edge when the status
+       * badge wraps under it. The subtitle is the top bar's alone: under a
+       * wrapped badge it pushed the stack past the bar's height. */}
+      <div className="flex h-shell-bar shrink-0 items-center gap-3 border-b border-edge px-4 py-3">
         {logo ? <div className="flex shrink-0 items-center">{logo}</div> : null}
         <div className="grid min-w-0 gap-0.5">
           {/* Status rides with the identity, not with the actions: it describes
@@ -83,7 +85,6 @@ export function DashboardShell({
             <div className="truncate font-mono text-sm font-semibold uppercase tracking-[0.12em] text-fg">{title}</div>
             {status ? <div className="min-w-0 shrink-0">{status}</div> : null}
           </div>
-          {subtitle ? <div className="truncate text-xs font-medium text-fg-muted">{subtitle}</div> : null}
         </div>
       </div>
 
@@ -100,7 +101,7 @@ export function DashboardShell({
                 "flex min-h-10 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-medium transition duration-fast ease-standard",
                 "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:scale-[0.99]",
                 active
-                  ? "bg-primary-soft font-semibold text-primary shadow-[inset_3px_0_0_var(--color-primary)]"
+                  ? "bg-primary-soft font-semibold text-primary"
                   : "text-fg-muted hover:bg-surface-raised hover:text-fg",
                 item.disabled && "cursor-not-allowed opacity-45",
               )}

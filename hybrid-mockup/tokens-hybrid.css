@@ -2,7 +2,7 @@
  * HYBRID TOKENS — mockup only. Nothing here is imported by the package.
  *
  * Base layer is styles/tokens.css from @figuredout/ui-web, copied verbatim so
- * the mockup can run standalone from a file server. Everything the callpool
+ * the mockup can run standalone from a file server. Everything the the reference site
  * design system contributes is in the "borrowed" blocks and is additive: no
  * existing token changes value, so every current component keeps rendering
  * exactly as it does in Storybook.
@@ -110,7 +110,7 @@
   --z-overlay: 60;
   --z-toast: 80;
 
-  /* ── borrowed from callpool ─────────────────────────────────────────────
+  /* ── borrowed from the reference site ─────────────────────────────────────────────
    *
    * Four additions, all decorative or layout-level. None of them re-tints an
    * existing semantic token, which is the rule that keeps this additive: a
@@ -127,7 +127,7 @@
   --glow-3: #f59e0b; /* warning-ish */
   --glow-4: #a78bfa; /* accent-ish */
 
-  /* The measure and the gutter. callpool's whole layout idea is that content
+  /* The measure and the gutter. the reference site's whole layout idea is that content
    * stays inside a measure while the rules between sections run edge to edge —
    * .wrap carries the width, .band carries the border. The package has no
    * page-level token for this today; DashboardShell hardcodes its own. */
@@ -141,7 +141,7 @@
 }
 
 /* CHANGED: the package switches on `.dark` only. Declaring the dark set three
- * ways — OS preference, [data-theme="dark"], and .dark — is callpool's pattern,
+ * ways — OS preference, [data-theme="dark"], and .dark — is the reference site's pattern,
  * and it is the one that lets an explicit choice win in BOTH directions. The
  * copies have to stay in sync. */
 @media (prefers-color-scheme: dark) {

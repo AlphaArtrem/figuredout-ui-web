@@ -125,3 +125,15 @@ describe("Table — sorting still works", () => {
     expect(screen.getAllByRole("columnheader")[0]).toHaveAttribute("aria-sort", "descending")
   })
 })
+
+/* The package draws no left accent borders: a toned row is a wash, not a bar. */
+describe("Table row tone", () => {
+  it("washes the row and draws no bar on its leading cell", () => {
+    const { container } = render(
+      <Table columns={COLUMNS} data={ROWS} rowKey={(row) => row.id} rowTone={() => "warning"} />,
+    )
+    const row = container.querySelector("tbody tr[data-row-tone='warning']") as HTMLElement
+    expect(row.className).toContain("--color-warning-soft")
+    for (const cell of row.querySelectorAll("td, th")) expect(cell.className).not.toMatch(/inset_\d+px_0/)
+  })
+})

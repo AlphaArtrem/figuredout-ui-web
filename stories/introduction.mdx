@@ -8,6 +8,15 @@ The shared UI surface for FiguredOut web apps. Compose these components instead 
 button, form, overlay, table or header styling — and when something is missing, add it here rather than in
 app code.
 
+Install from GitHub (the package is not on the npm registry yet):
+
+```bash
+npm install github:AlphaArtrem/figuredout-ui-web
+```
+
+Start with **Guides / Getting started** in the sidebar: tokens, the Tailwind preset, the theme provider and
+prompts for your coding agent. The other guides are Design rules, the Component guide and Accessibility.
+
 ```tsx
 import "@figuredout/ui-web/styles/tokens.css"          // once, at the app root
 import { Button, PageBand, SeamGrid } from "@figuredout/ui-web"
@@ -45,7 +54,7 @@ White is the *top* of that ladder in light mode, not the resting surface. That i
 something: a card on `surface` separates from the page without leaning on its hairline, leaving
 `surface-raised` free to mean lifted.
 
-## The five rules
+## The six rules
 
 1. **A hairline is an inset ring, never a border.** Rings do not change an element's size, so nested
    containers stay aligned. On a container with a banded header or footer, use an overlay pseudo-element —
@@ -56,6 +65,8 @@ something: a card on `surface` separates from the page without leaning on its ha
    which instructs rather than names — that stays sentence-case semibold.
 4. **One duration and one curve**: `duration-normal` with `ease-standard`, or `duration-fast` under 200ms.
 5. **One focus treatment**: a 4px `ring-focus-ring`.
+6. **No left accent borders.** Tone is a soft fill, a tinted hairline and an icon, never a bar on the
+   leading edge.
 
 ## Choosing a component
 
@@ -87,10 +98,8 @@ something: a card on `surface` separates from the page without leaning on its ha
 
 ## Where things are
 
-- `styles/tokens.css` — every token, light and dark
-- `tailwind-preset.ts` — the tokens mapped to utilities
-- `COMPONENT_GUIDE.md` — the full export list and composition rules
-- `docs/components.md` — tiers and dashboard patterns
-- `docs/contrast-report.md` — measured contrast for every semantic text pair
-- `hybrid-mockup/` — the standalone reference this system was designed in, with a note per decision. Not
-  built, imported or published; try a change there before it lands in `src/`.
+- `styles/tokens.css`: every token, light and dark
+- `tailwind-preset.ts`: the tokens mapped to utilities
+- **Guides / Component guide**: the full export list and composition rules
+- **Guides / Design rules**: tiers, choosing a component and dashboard patterns
+- **Guides / Accessibility**: measured contrast for every semantic text pair

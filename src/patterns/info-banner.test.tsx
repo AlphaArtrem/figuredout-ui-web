@@ -55,3 +55,12 @@ describe("InfoBanner's actions", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Connected")
   })
 })
+
+/* The package draws no left accent borders: tone is the fill, ring and icon. */
+describe("InfoBanner tone", () => {
+  it.each(["neutral", "info", "warning", "danger", "success"] as const)("draws no leading-edge bar for %s", (tone) => {
+    render(<InfoBanner tone={tone} title="Backfill in progress" />)
+    const banner = screen.getByText("Backfill in progress").closest("[class*='grid-cols']") as HTMLElement
+    expect(banner.className).not.toMatch(/border-l/)
+  })
+})

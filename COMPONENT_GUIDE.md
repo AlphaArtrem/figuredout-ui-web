@@ -38,7 +38,7 @@ White is the top of that ladder in light mode, not the resting surface. A card t
 separates from the page without depending on its hairline, which is what makes `surface-raised` mean
 something.
 
-### The five rules
+### The six rules
 
 1. **A hairline is an inset ring, never a border.** Rings do not change an element's size, so nested
    containers stay aligned. On a container with a banded header or footer, use an overlay
@@ -52,6 +52,8 @@ something.
 4. **One duration and one curve**: `duration-normal` with `ease-standard`, or `duration-fast` under
    200ms. Nothing else.
 5. **One focus treatment**: a 4px `ring-focus-ring`.
+6. **No left accent borders.** Tone is a soft fill, a tinted hairline and an icon, never a bar on the
+   leading edge.
 
 ## Exports
 

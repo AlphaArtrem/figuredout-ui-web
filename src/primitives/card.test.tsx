@@ -35,3 +35,13 @@ describe("Card title", () => {
     expect(container.querySelectorAll("h2")).toHaveLength(0)
   })
 })
+
+/* The package draws no left accent borders: a card's tone tints its hairline. */
+describe("Card tone", () => {
+  it.each(["info", "warning", "danger", "success"] as const)("tints the hairline and draws no leading-edge bar for %s", (tone) => {
+    const { container } = render(<Card tone={tone}>Body</Card>)
+    const card = container.firstElementChild as HTMLElement
+    expect(card.className).toContain(`after:ring-${tone}/40`)
+    expect(card.className).not.toMatch(/border-l/)
+  })
+})

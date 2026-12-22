@@ -46,25 +46,15 @@ export interface TableProps<T> {
  * different components depending on where it landed. The table is now constant
  * and only its FRAME is optional.
  *
- * Row tone is a bar on the leading cell plus the faintest wash. The bar is
- * drawn from the tone directly rather than from `currentColor`: tinting the
- * cell's text to feed the shadow also tinted the row's most important label,
- * which is both a contrast loss and a claim that the text means something
- * different from the text beside it. */
+ * Row tone is the faintest wash, drawn from the tone's soft companion. There is
+ * deliberately no bar on the leading cell: the package draws no left accent
+ * borders. The row's text keeps its own colour. */
 const ROW_TONE_STYLES: Record<TableRowTone, string> = {
   neutral: "",
   info: "bg-[color-mix(in_srgb,var(--color-info-soft)_55%,transparent)]",
   warning: "bg-[color-mix(in_srgb,var(--color-warning-soft)_55%,transparent)]",
   danger: "bg-[color-mix(in_srgb,var(--color-danger-soft)_55%,transparent)]",
   success: "bg-[color-mix(in_srgb,var(--color-success-soft)_55%,transparent)]",
-}
-
-const FIRST_CELL_TONE_STYLES: Record<TableRowTone, string> = {
-  neutral: "",
-  info: "shadow-[inset_3px_0_0_var(--color-info)]",
-  warning: "shadow-[inset_3px_0_0_var(--color-warning)]",
-  danger: "shadow-[inset_3px_0_0_var(--color-danger)]",
-  success: "shadow-[inset_3px_0_0_var(--color-success)]",
 }
 
 /* 122 — the scroll container had no `tabindex`, no `role` and no name, so the
@@ -182,7 +172,7 @@ export function Table<T>({
       )}
     >
       {/* The scroller clips to a square box of its own, which cut the frame's
-       * rounded corners off and let the last row's tone bar run square into
+       * rounded corners off and let the last row's tone wash run square into
        * them. Inheriting the radius makes the clip follow the frame. */}
       <div
         ref={scrollerRef}
@@ -277,7 +267,6 @@ export function Table<T>({
                       className={cn(
                         "border-b border-edge px-4 py-3 align-top text-sm text-fg",
                         isLast && "border-b-0",
-                        columnIndex === 0 && FIRST_CELL_TONE_STYLES[tone],
                         /* The corner cell carries the frame's radius so its tone
                          * bar — an inset shadow, which follows border-radius —
                          * curves with the frame instead of poking through it. */

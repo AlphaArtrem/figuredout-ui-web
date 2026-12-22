@@ -50,6 +50,7 @@ describe("DashboardShell", () => {
     expect(within(bar).queryByText("System online")).not.toBeInTheDocument()
 
     expect(within(screen.getByRole("complementary")).getByText("System online")).toBeInTheDocument()
+    expect(within(screen.getByRole("complementary")).queryByText("Paper mode")).not.toBeInTheDocument()
   })
 
   it("calls selection callback for enabled navigation items only", async () => {
@@ -109,5 +110,19 @@ describe("DashboardShell", () => {
 
     expect(bar).toHaveClass("h-shell-bar")
     expect(sidebarHeader).toHaveClass("h-shell-bar")
+  })
+})
+
+/* The package draws no left accent borders: the active item is its fill and colour. */
+describe("DashboardShell active item", () => {
+  it("draws no leading-edge bar", () => {
+    render(
+      <DashboardShell title="Workspace" activeItemId="orders" navItems={navItems}>
+        <div>Dashboard content</div>
+      </DashboardShell>,
+    )
+    const active = screen.getByRole("button", { name: "Orders" })
+    expect(active.className).toContain("bg-primary-soft")
+    expect(active.className).not.toMatch(/inset_\d+px_0/)
   })
 })

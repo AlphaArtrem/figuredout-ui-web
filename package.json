@@ -2,7 +2,24 @@
   "name": "@figuredout/ui-web",
   "version": "0.2.6",
   "description": "Shared React UI primitives, patterns, charts, icons, and design tokens for FiguredOut web apps.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlphaArtrem/figuredout-ui-web.git"
+  },
+  "homepage": "https://alphaartrem.github.io/figuredout-ui-web/",
+  "bugs": {
+    "url": "https://github.com/AlphaArtrem/figuredout-ui-web/issues"
+  },
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "design-system",
+    "component-library",
+    "design-tokens",
+    "storybook",
+    "typescript"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -37,8 +54,7 @@
     "styles",
     "README.md",
     "COMPONENT_GUIDE.md",
-    "components.manifest.json",
-    "docs"
+    "components.manifest.json"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', '{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
@@ -63,6 +79,7 @@
     }
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
     "@storybook/addon-a11y": "^10.5.7",
     "@storybook/addon-docs": "^10.5.7",
     "@storybook/react-vite": "^10.5.7",

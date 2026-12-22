@@ -1,27 +1,61 @@
-# @figuredout/ui-web
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
+    <img src=".github/assets/hero-light.png" alt="FiguredOut UI: a presentational React component library with a four-step surface ladder, shown in light and dark" width="100%">
+  </picture>
+</p>
 
-Shared React UI foundations for FiguredOut web apps.
+# FiguredOut UI
 
-## The design system
+`@figuredout/ui-web`
 
-Light and dark both run a four-step surface ladder — `surface-sunken` < `bg` < `surface` <
-`surface-raised` — and white is the top of it in light mode, not the resting surface. That is what makes
-elevation mean something: a card on `surface` separates from the page without leaning on its hairline,
-so `surface-raised` is free to mean *lifted* (an open tile, a hovered cell, a dialog, a menu, a toast).
+[![CI](https://github.com/AlphaArtrem/figuredout-ui-web/actions/workflows/ci.yml/badge.svg)](https://github.com/AlphaArtrem/figuredout-ui-web/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Storybook](https://img.shields.io/badge/docs-Storybook-ff4785.svg)](https://alphaartrem.github.io/figuredout-ui-web/)
 
-Five rules hold the components together, and `COMPONENT_GUIDE.md` states them in full: a hairline is an
-inset ring, never a border; three elevation steps and no more; mono uppercase captions name values while
-mono tabular figures are values; one duration and one curve; one focus ring.
+Presentational React + TypeScript components with a Tailwind preset and CSS-variable tokens. Light and dark
+themes run through `next-themes`, charts are built on Recharts, and icons are a curated Phosphor surface. Props
+go in, callbacks come out, and nothing fetches data. The package ships `COMPONENT_GUIDE.md` and
+`components.manifest.json` so coding agents can compose UI correctly.
 
-`hybrid-mockup/` is the standalone reference this system was designed in — a static preview of every
-component with a note on each decision. It is not built, imported or published; treat it as the spec and
-as the place to try a change before it lands in `src/`.
+**📖 Docs:** <https://alphaartrem.github.io/figuredout-ui-web/> (Getting started, Design rules, Component guide, Accessibility)
+
+**🤖 Set it up with your AI agent.** Paste this into your coding agent:
+
+```text
+Set up @figuredout/ui-web in this project.
+1. Install it from GitHub: npm install github:AlphaArtrem/figuredout-ui-web
+   (the prepare script builds it on install).
+2. Import "@figuredout/ui-web/styles/tokens.css" once, at the app root.
+3. Add the preset from "@figuredout/ui-web/tailwind-preset" to tailwind.config presets, and add
+   "./node_modules/@figuredout/ui-web/dist/**/*.{js,mjs}" to the content globs.
+4. Wrap the app in next-themes ThemeProvider with attribute="class".
+5. Before composing any UI, read node_modules/@figuredout/ui-web/COMPONENT_GUIDE.md and
+   node_modules/@figuredout/ui-web/components.manifest.json.
+6. Import icons only from "@figuredout/ui-web/icons".
+7. Never hardcode colours, shadows or durations; use the semantic utilities (bg-surface, text-fg-muted,
+   shadow-raised, ...).
+```
+
+## Highlights
+
+- **Surface ladder and elevation:** four surface steps and three shadow steps, so position means something.
+- **Light and dark:** both themes are first-class, driven by tokens and `next-themes`.
+- **Accessibility:** the Storybook a11y addon runs on every story, and text contrast is measured to WCAG AA.
+- **Charts:** Recharts wrappers with a categorical and sequential palette, motion off by default.
+- **Chat and navigation sets:** `ChatPane`, `MessageList`, `Composer`, `AppTopBar`, `BottomNav`, `CommandPalette`.
+- **Agent-ready docs:** a component guide and a machine-readable manifest ship in the package.
 
 ## Install
 
 ```bash
-npm install @figuredout/ui-web
+npm install github:AlphaArtrem/figuredout-ui-web
 ```
+
+The `prepare` script builds the package on install. A npm registry release will follow. Peers: React and
+ReactDOM `^18.2`, Tailwind `^3.4`, `next-themes` `^0.4.6`.
+
+## Quick start
 
 Import the token stylesheet once in the app shell:
 
@@ -40,25 +74,24 @@ export default {
 }
 ```
 
+Wrap the app with `ThemeProvider` from `next-themes` using `attribute="class"`.
+
 ## Public imports
 
 - `@figuredout/ui-web` exports primitives and layout/application patterns.
 - `@figuredout/ui-web/icons` exports the approved Phosphor icon surface.
 - `@figuredout/ui-web/charts` exports chart wrappers and color helpers.
-- `@figuredout/ui-web/styles/tokens.css` provides CSS custom properties. It also
-  paints `<html>` with the page background and hides the page scrollbar, matching
-  the horizontal scrollers in `AppTopBar` and `DashboardShell`. Scroll regions
-  inside the layout keep their scrollbars; only the page loses its. Without this
-  a dark page shows a light stripe down its right edge, because the browser paints
-  the scroll gutter from `color-scheme`, which a theme library may have pinned inline.
+- `@figuredout/ui-web/styles/tokens.css` provides CSS custom properties. It also paints `<html>` with the page
+  background and hides the page scrollbar (scroll regions inside the layout keep theirs). Without this a dark
+  page shows a light stripe down its right edge, because the browser paints the scroll gutter from `color-scheme`.
 - `@figuredout/ui-web/tailwind-preset` maps tokens to semantic Tailwind utilities.
 
 ## Component surface
 
 Primitives:
-`Badge`, `Button`, `IconButton`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Checkbox`, `FormField`, `Input`, `Textarea`, `Select`, `Kbd`, `NumberField`, `ScoreChip`, `Skeleton`, `Spinner`, `Switch`, `ThemeToggle`
+`Badge`, `Button`, `IconButton`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Checkbox`, `FormField`, `Input`, `Textarea`, `Select`, `Kbd`, `NumberField`, `ScoreChip`, `Skeleton`, `Spinner`, `Switch`, `ThemeToggle`, `LoadingRegion`, `useFieldAria`, `useFieldLabelId`
 
-New in this system: `Hero`, `PageBand`, `SeamGrid` / `SeamCell` / `seamCorners`, `StatCardContent`.
+Layout: `Hero`, `PageBand`, `SeamGrid` / `SeamCell` / `seamCorners`, `StatCardContent`.
 
 Application patterns:
 `AppTopBar`, `Avatar`, `BottomNav`, `CommandPalette`, `ConfirmDialog`, `DashboardShell`, `DescriptionList`, `Dialog`, `DropdownMenu`, `EmptyState`, `ExpandableTile`, `FilterBar`, `Hero`, `InfoBanner`, `NotificationList`, `PageBand`, `PageContent`, `PageHeader`, `Pagination`, `Popover`, `SearchInput`, `SeamGrid`, `SegmentedControl`, `SelectMenu`, `Section`, `SettingsSection`, `SidePanel`, `StatCard`, `StatCardContent`, `Stepper`, `Table`, `TableSection`, `Tabs`, `TagPicker`, `ToastProvider`, `Tooltip`, `useCommandPaletteShortcut`, `useToast`
@@ -69,75 +102,55 @@ Chat (also from `@figuredout/ui-web`):
 Charts (`@figuredout/ui-web/charts`):
 `BarChart`, `ChartShell`, `ChartTooltip`, `DonutChart`, `FunnelBars`, `Gauge`, `Heatmap`, `Legend`, `LineChart`, `ProgressRing`, `RankedBars`, `Sparkline`, `StackedBar`, `StepSegments`, `WeightedSegments`, plus `categoricalColor`, `sequentialColor`, `gridColor`, `axisLabelColor`, `trackColor`, `toneColor`
 
-Choosing a chart: split of one whole → `StackedBar` (or `DonutChart`); comparison across categories →
-`RankedBars`; trend → `Sparkline` or `LineChart area`; one value toward a limit or goal → `ProgressRing`, and
-nothing else is a ring; a score in a table or list → `ScoreChip`; "n of total" steps → `StepSegments`; a total
-made of weighted parts → `WeightedSegments`; a value per row × column → `Heatmap`. Do not add a second chart
-that restates one already on the screen.
+Choosing a chart: split of one whole, `StackedBar` (or `DonutChart`); comparison across categories,
+`RankedBars`; trend, `Sparkline` or `LineChart area`; one value toward a limit, `ProgressRing`; a score in a
+table or list, `ScoreChip`; "n of total" steps, `StepSegments`; a total of weighted parts, `WeightedSegments`;
+a value per row and column, `Heatmap`.
 
-Dashboard composition:
+Composition notes (full detail in the Component guide):
 
-- Use `AppTopBar` for responsive app navigation with primary nav links and right-aligned actions.
-- Use `Section variant="plain"` for page-level dashboard regions that should not create nested card shells.
-- Use `TableSection` for titled data regions; the section is the container, so the table inside it is never framed.
-- Use `Table rowTone` for semantic row status, and `Table framed` only when the table is the standalone focal component — inside a `Card` or `Section` the container already provides the frame.
-- Use `TagPicker` for multi-value choices over a closed list; it carries the search, the chips, the count and the group semantics a row of checkboxes has none of, and takes an optional `onCreate` so a missing option can be added without leaving the form.
-- Use `SelectMenu` for richer single-select controls — and whenever the option list has to match the theme, since a native `<select>` popup is drawn by the OS. Use `ExpandableTile` for compact disclosure panels and `InfoBanner` for status or guidance messages.
-- Use `SeamGrid` for a set of related cells so they read as one object; pass a child count that divides evenly by 4, 2 and 1.
+- `Section variant="plain"` for page regions; `TableSection` for titled data; `Table framed` only when the table is the focal component.
+- `TagPicker` for multi-value choices over a closed list; `SelectMenu` when options must match the theme.
+- `SeamGrid` takes a child count that divides evenly by 4, 2 and 1.
+- `ChatPane` needs a parent with a bounded height; put a `MessageList` in the middle and a `Composer` in the footer.
+- `MessageBubble` voices: `incoming`, `outgoing`, `assistant`.
 
-Conversation screens:
-
-- Give `ChatPane` a parent with a **bounded height** (`h-dvh`, a grid row, a `min-h-0` flex item) and it becomes a
-  header, a scrolling middle and a pinned footer. Put a `MessageList` in the middle and a `Composer` in the footer.
-- `MessageList` anchors a short thread to the bottom, follows new messages only while the reader is at the bottom,
-  keeps the reader's place when history is prepended, and offers "jump to latest" otherwise. Call its handle's
-  `scrollToBottom()` after the user sends.
-- `MessageBubble` has three voices: `incoming`, `outgoing` (a person on this side) and `assistant` (outgoing text the
-  product wrote).
-- Use `SegmentedControl` for a single choice that filters something elsewhere, `CommandPalette` with
-  `useCommandPaletteShortcut` for ⌘K search, `BottomNav` for a phone's primary navigation, and `NotificationList`
-  inside a `Popover` (or a `SidePanel` on a phone) for notifications.
-
-## Component Explorer
-
-This repo includes a Storybook preview explorer for viewing and interacting with the React components.
-
-```bash
-npm run storybook
-```
-
-Storybook runs at `http://localhost:6006` by default. Use it to inspect primitives,
-patterns, charts, and icons before changing or publishing the package.
-
-To verify the explorer can be built as a static artifact:
-
-```bash
-npm run build-storybook
-```
-
-## Visual direction
-
-- Soft Structuralism: warm neutrals, one desaturated teal accent, tinted shadows.
-- Geist is the default typeface, with Geist Mono for tabular numerals and dense metrics.
-- Motion uses `--ease-standard` and the `--motion-fast` / `--motion-normal` tokens.
-- Feature code consumes semantic roles such as `bg-surface`, `text-fg-muted`, and `shadow-raised`.
-
-## Token catalog
+### Token catalog
 
 - Surfaces: `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`
 - Ink: `--color-fg`, `--color-fg-muted`, `--color-fg-subtle`
 - Structure: `--color-edge`, `--color-edge-strong`
 - Brand and focus: `--color-primary`, `--color-primary-hover`, `--color-primary-fg`, `--color-primary-soft`, `--color-focus-ring`
-- Chat: `--color-chat-assistant` (the assistant's bubble — not a status colour)
+- Chat: `--color-chat-assistant` (the assistant's bubble, not a status colour)
 - Status: `--color-success`, `--color-warning`, `--color-danger`, `--color-info` plus `-soft` companions
-- Data viz: `--chart-cat-1` through `--chart-cat-6`, `--chart-seq`, `--chart-grid`, `--chart-axis-label`, `--chart-track` (the unfilled part of a meter)
+- Data viz: `--chart-cat-1` through `--chart-cat-6`, `--chart-seq`, `--chart-grid`, `--chart-axis-label`, `--chart-track`
 - Typography: `--font-sans`, `--font-mono`, `--text-xs` through `--text-4xl`, `--leading-xs` through `--leading-4xl`
 - Layout and motion: spacing, radius, shadow, duration, easing, and z-index tokens in `styles/tokens.css`
 
-## Rules
+## Design principles
 
-- Raw palette utilities such as `gray-*`, `slate-*`, `zinc-*`, `stone-*`, `indigo-*`, and `violet-*` are banned in migrated feature code.
-- Hex colors do not belong in feature code.
-- Do not introduce a second accent color.
-- Do not use black drop shadows, `linear`, or `ease-in-out`.
-- Status colors stay reserved for semantic feedback and are not reused as chart series. A chart part takes a `tone` only when it *is* a status (passed, at risk, failed); otherwise it takes the categorical palette.
+Soft Structuralism: warm neutrals, one desaturated teal accent, tinted shadows, Geist and Geist Mono. See the
+[Design rules](https://alphaartrem.github.io/figuredout-ui-web/?path=/docs/guides-design-rules--docs) guide.
+
+1. A hairline is an inset ring, never a border.
+2. Three elevation steps and no more: `shadow-raised`, `shadow-hover`, `shadow-overlay`.
+3. Mono uppercase captions name values; mono tabular figures are values.
+4. One duration and one curve (`duration-normal`, `ease-standard`).
+5. One focus ring.
+6. No left accent borders: tone is a fill, a tinted hairline and an icon.
+
+Also: no raw palette utilities (`gray-*`, `slate-*`, ...), no hex in feature code, no second accent, and status
+colours are reserved for status, never chart series.
+
+## Contributing
+
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). `hybrid-mockup/` is the static design
+reference each decision was made in. Try a visual change there before it lands in `src/`.
+
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

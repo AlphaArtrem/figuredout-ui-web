@@ -22,24 +22,15 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title">
   tone?: CardTone
 }
 
-/* Tone is a bar on the leading edge, drawn as a LEFT BORDER on a full-size
- * overlay rather than as a 4px block. A border follows the border radius, so it
- * tapers into the corners and meets the ring on the curve; a block gets clipped
- * by the corner and reads as a bar that stops short of the edge.
- *
- * It has to be an overlay at all — rather than a border on the card itself —
- * because the header and footer paint their own full-bleed surfaces over the
- * card's background, and an inset ring or shadow sits underneath those. */
+/* Tone tints the hairline overlay. There is deliberately no leading-edge bar:
+ * the package draws no left accent borders. */
 const TONE_STYLES: Record<CardTone, string> = {
   neutral: "",
-  info: "before:border-info after:ring-info/40",
-  warning: "before:border-warning after:ring-warning/40",
-  danger: "before:border-danger after:ring-danger/40",
-  success: "before:border-success after:ring-success/40",
+  info: "after:ring-info/40",
+  warning: "after:ring-warning/40",
+  danger: "after:ring-danger/40",
+  success: "after:ring-success/40",
 }
-
-const TONE_BAR =
-  "before:pointer-events-none before:absolute before:inset-0 before:z-[3] before:rounded-[inherit] before:border-l-4 before:border-transparent before:content-['']"
 
 /* The hairline, as an overlay for the same reason. Every container in the
  * package with a banded interior — Card, Section, Dialog, SidePanel, the table
@@ -74,7 +65,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
          * and float a raised summary inside it — a card inside a card. */
         "relative flex min-w-0 flex-col overflow-hidden rounded-xl bg-surface shadow-raised transition duration-normal ease-standard",
         RING_OVERLAY,
-        TONE_BAR,
         hoverable && "hover:-translate-y-0.5 hover:shadow-hover hover:after:ring-edge-strong motion-reduce:transform-none",
         TONE_STYLES[tone],
         className,
