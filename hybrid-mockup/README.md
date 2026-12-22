@@ -1,7 +1,7 @@
 # Hybrid design system mockup
 
 A throwaway preview of what `@figuredout/ui-web` would look like with five mechanics borrowed from the
-callpool site (`~/Desktop/workspace/callpool/site`). **It changes nothing in this package** — no file in
+reference marketing site. **It changes nothing in this package** — no file in
 `src/`, `styles/`, `stories/` or `.storybook/` was touched, nothing imports this folder, and deleting the
 folder leaves the package exactly as it was.
 
@@ -30,14 +30,14 @@ npm run storybook
 
 | Mechanic | Source | What was adapted |
 | --- | --- | --- |
-| Hero with overlapping figures card | callpool | Straight lift — the package has no hero. Art and card in one column, words in the other; under 880px they share a cell, the art hangs from the top at a capped width and the copy drops below the raised arm. |
-| Section heads | merged | `Section variant="plain"`'s icon rail and mono eyebrow, at callpool's display scale (fluid h2 up to 3.25rem, a real lede). |
-| Connected cards | merged | callpool's seam grid — a 1px gap over a seam-coloured ground instead of per-card borders. Corner cells carry the radius per breakpoint, and the hover is a surface change rather than a lift. |
+| Hero with overlapping figures card | the reference site | Straight lift — the package has no hero. Art and card in one column, words in the other; under 880px they share a cell, the art hangs from the top at a capped width and the copy drops below the raised arm. |
+| Section heads | merged | `Section variant="plain"`'s icon rail and mono eyebrow, at the reference site's display scale (fluid h2 up to 3.25rem, a real lede). |
+| Connected cards | merged | the reference site's seam grid — a 1px gap over a seam-coloured ground instead of per-card borders. Corner cells carry the radius per breakpoint, and the hover is a surface change rather than a lift. |
 | Expandable tiles | merged | figuredout's `ExpandableTile`, with an open state that borrows `--shadow-overlay` (the Dialog elevation) so an open tile reads as a popped card. |
-| Faded hue dots | callpool | 20 radial gradients on the body, from four decorative `--glow-*` tokens kept separate from the semantic palette. |
-| Light theme, rebuilt | merged | A real elevation ladder — `sunken < page < surface < raised`, with white reserved for raised — in three hues. Sage borrows callpool's green-biased neutrals. |
+| Faded hue dots | the reference site | 20 radial gradients on the body, from four decorative `--glow-*` tokens kept separate from the semantic palette. |
+| Light theme, rebuilt | merged | A real elevation ladder — `sunken < page < surface < raised`, with white reserved for raised — in three hues. Sage borrows the reference site's green-biased neutrals. |
 
-Controls in the top bar: **light palette**, **theme**, **display face** (product sans vs callpool's
+Controls in the top bar: **light palette**, **theme**, **display face** (product sans vs the reference site's
 condensed caps), and **hue dot density** — many (20 circles) / some (12) / few (6, edges only) / off. The
 levels compose subsets of the same twenty dots, so the dots never move between settings; there are simply
 fewer of them. Light mode runs them at roughly double the opacity of dark, because at dark's percentages a
@@ -54,7 +54,7 @@ popped-tile and seam-hover mechanics only read in dark mode. Dark has three real
 box. Pick one in the top bar, or hit **Apply** on a card in the "White is the top of the ladder" section:
 
 - **`lt-sage`** — green-biased neutrals, the recommendation. Closest to today's greys, agrees with the brand
-  green, and is how callpool's own light theme is built.
+  green, and is how the reference site's own light theme is built.
 - **`lt-paper`** — warm greige. The editorial option; easiest on a long page of dense figures.
 - **`lt-slate`** — cool blue-grey. The conventional analytics look.
 - **`lt-current`** — what ships today, for comparison.
@@ -103,13 +103,13 @@ stylesheet after an edit. Hard-refresh (`⌘⇧R`) if something looks half-appli
   font variables fall back to system faces (there is no `next/font` here)
 - `hybrid.css` — the component layer. Every block is tagged `[CP]` / `[FO]` / `[MIX]` for where the idea came from
 - `light-themes.css` — the four light palettes and the swatch furniture
-- `hero-art.png` — callpool's mascot, copied unchanged. A placeholder: the hero's `-25%` overlap and `64%` copy
+- the hero art is an inline SVG placeholder (no image file) in `index.html` and `hero-frame.html`. The hero's `-25%` overlap and `64%` copy
   offset are derived from its 890×900 shape, so a 1:1 replacement keeps them valid and a different aspect ratio
   means recomputing both
 
 ## Open questions for the real package
 
-1. **The display face.** Condensed caps is what makes callpool look like callpool, but it needs a real webfont —
+1. **The display face.** Condensed caps is what gives the reference site its look, but it needs a real webfont —
    `font-stretch: condensed` against a system fallback resolves differently on every machine.
 2. **Which light palette.** Sage, paper or slate — the only one of these changes that re-values existing tokens, so it
    wants its own commit and one pass of visual review across every light-mode story.

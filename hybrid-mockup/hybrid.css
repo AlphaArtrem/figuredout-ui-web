@@ -3,9 +3,9 @@
  *
  * Every block is tagged with where the idea came from:
  *
- *   [CP]  callpool — the mechanic is lifted, adapted to figuredout's tokens
+ *   [CP]  the reference site — the mechanic is lifted, adapted to figuredout's tokens
  *   [FO]  figuredout — the existing package's rule, kept as-is
- *   [MIX] genuinely merged: callpool's structure on figuredout's surface
+ *   [MIX] genuinely merged: the reference site's structure on figuredout's surface
  *
  * Hand-written CSS rather than Tailwind classes on purpose: this file is meant
  * to be read as a spec for what would land in the package, and the utility
@@ -178,7 +178,7 @@ body[data-glow="many"]::before {
 
 /* ── type roles ──────────────────────────────────────────────────────────
  * [MIX] figuredout has no display role at all — its largest heading is
- * PageHeader's 1.875rem. callpool's display role is condensed heavy caps.
+ * PageHeader's 1.875rem. the reference site's display role is condensed heavy caps.
  *
  * The hybrid keeps the SCALE (a real display step, fluid, line-height under 1)
  * and makes the FACE a choice: sentence-case product sans is the default
@@ -208,7 +208,7 @@ body[data-glow="many"]::before {
   color: var(--color-primary);
 }
 
-/* [MIX] callpool's eyebrow, at figuredout's Section tracking (0.14em, not
+/* [MIX] the reference site's eyebrow, at figuredout's Section tracking (0.14em, not
  * 0.22em — the wider one is a poster, this is an app). */
 .eyebrow {
   margin: 0 0 var(--space-3);
@@ -252,7 +252,7 @@ body[data-glow="many"]::before {
 }
 
 /* ── the top bar ─────────────────────────────────────────────────────────
- * [MIX] callpool's sticky translucent band, figuredout's AppTopBar contents.
+ * [MIX] the reference site's sticky translucent band, figuredout's AppTopBar contents.
  */
 .topbar {
   position: sticky;
@@ -304,7 +304,7 @@ body[data-glow="many"]::before {
 
 /* ── buttons ─────────────────────────────────────────────────────────────
  * [FO] the package's Button, transcribed. Sentence case, medium weight, soft
- * radius — deliberately NOT callpool's uppercase mono pill, which is a
+ * radius — deliberately NOT the reference site's uppercase mono pill, which is a
  * marketing control and would fight every form on a dashboard.
  */
 .btn {
@@ -412,7 +412,8 @@ body[data-glow="many"]::before {
   min-width: 0;
 }
 
-.hero-art img {
+.hero-art img,
+.hero-art svg {
   display: block;
   width: 100%;
   height: auto;
@@ -540,7 +541,8 @@ body[data-glow="many"]::before {
     mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
   }
 
-  .hero-art img {
+  .hero-art img,
+  .hero-art svg {
     max-width: none;
   }
 
@@ -577,7 +579,7 @@ body[data-glow="many"]::before {
 }
 
 /* ── the hero ledger ─────────────────────────────────────────────────────
- * [MIX] callpool's overlapping figures card on figuredout's Card surface:
+ * [MIX] the reference site's overlapping figures card on figuredout's Card surface:
  * rounded-xl, --shadow-raised, hairline ring, mono tabular values.
  */
 .ledger {
@@ -661,11 +663,11 @@ body[data-glow="many"]::before {
  * [MIX] the clearest merge on the page.
  *
  * figuredout's Section variant="plain" already has the left rail — an icon
- * chip and a mono eyebrow in a 10rem column beside the heading. callpool has
+ * chip and a mono eyebrow in a 10rem column beside the heading. the reference site has
  * the scale: a display-sized h2 and a 58ch lede under an edge-to-edge rule.
  *
- * The hybrid is figuredout's rail with callpool's scale, and the h2 tops out
- * at 3.25rem rather than callpool's 4rem: this is a section head inside a
+ * The hybrid is figuredout's rail with the reference site's scale, and the h2 tops out
+ * at 3.25rem rather than the reference site's 4rem: this is a section head inside a
  * product, not a poster.
  */
 .head {
@@ -746,13 +748,13 @@ body[data-glow="many"]::before {
 }
 
 /* ── connected cards (the seam grid) ─────────────────────────────────────
- * [MIX] callpool's mechanic, with the corner problem solved for a system that
+ * [MIX] the reference site's mechanic, with the corner problem solved for a system that
  * has real radii.
  *
- * callpool draws the hairlines between cells as a 1px GAP over a --line
+ * the reference site draws the hairlines between cells as a 1px GAP over a --line
  * ground rather than as per-cell borders. That is what makes a row of cards
  * read as one object: no doubled borders where two cards meet, and no gap for
- * the page to show through. At callpool's 2px radius the corners are a
+ * the page to show through. At the reference site's 2px radius the corners are a
  * non-issue.
  *
  * At figuredout's 1rem radius they are the whole problem. `overflow: hidden`
@@ -763,7 +765,7 @@ body[data-glow="many"]::before {
  * a component would compute them from the column count.
  *
  * The second adaptation: no translateY on a seam cell. Lifting a cell opens a
- * 1px sliver of the seam ground under it, which callpool covers with the
+ * 1px sliver of the seam ground under it, which the reference site covers with the
  * shadow — at a larger radius that sliver shows at the rounded corners. The
  * cell changes surface and gains a shadow instead, which reads as "picked up"
  * without moving.
@@ -875,7 +877,7 @@ body[data-glow="many"]::before {
   }
 }
 
-/* the figures inside a seam cell — [MIX] StatCard's contents, callpool's scale */
+/* the figures inside a seam cell — [MIX] StatCard's contents, the reference site's scale */
 .cell-k {
   display: flex;
   align-items: center;
@@ -953,10 +955,10 @@ body[data-glow="many"]::before {
 }
 
 /* ── expandable tiles ────────────────────────────────────────────────────
- * [MIX] figuredout's ExpandableTile behaviour, callpool's open state.
+ * [MIX] figuredout's ExpandableTile behaviour, the reference site's open state.
  *
  * The package's tile stays flat when it opens: same surface, same border, a
- * hairline and a body. callpool's reads as a card that has been picked up —
+ * hairline and a body. the reference site's reads as a card that has been picked up —
  * and the hybrid pushes that further, which is the "pop dialog" feel:
  *
  *   closed  surface, hairline ring, no shadow

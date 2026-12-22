@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>FiguredOut × callpool — hybrid design system mockup</title>
+    <title>FiguredOut — hybrid design system mockup</title>
     <link rel="stylesheet" href="tokens-hybrid.css" />
     <link rel="stylesheet" href="hybrid.css" />
     <link rel="stylesheet" href="light-themes.css" />
@@ -55,15 +55,12 @@
     <header id="top">
       <div class="wrap hero">
         <div class="hero-art">
-          <img
-            src="hero-art.png"
-            width="890"
-            height="900"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <svg viewBox="0 0 890 900" width="890" height="900" role="presentation" aria-hidden="true" focusable="false">
+            <rect x="40" y="40" width="810" height="820" rx="48" fill="var(--color-surface-sunken)" stroke="var(--color-edge-strong)" stroke-width="2"/>
+            <circle cx="445" cy="360" r="210" fill="var(--color-primary-soft)" stroke="var(--color-primary)" stroke-width="4"/>
+            <rect x="215" y="640" width="460" height="40" rx="20" fill="var(--color-edge)"/>
+            <rect x="305" y="710" width="280" height="30" rx="15" fill="var(--color-edge)"/>
+          </svg>
         </div>
 
         <div class="ledger">
@@ -114,9 +111,9 @@
           <h2>Five mechanics, borrowed and adapted.</h2>
           <p class="lede">
             Nothing in <code>src/</code>, <code>styles/</code> or <code>stories/</code> was touched. This folder is a
-            standalone static page: it copies the package's tokens verbatim, adds callpool's mechanics on top, and shows
+            standalone static page: it copies the package's tokens verbatim, adds the reference site's mechanics on top, and shows
             each one beside what the package renders today so the two are comparable against Storybook.
-            <strong>Every borrowed rule is tagged</strong> — <span class="tag tag-cp">CP</span> callpool,
+            <strong>Every borrowed rule is tagged</strong> — <span class="tag tag-cp">CP</span> the reference site,
             <span class="tag tag-fo">FO</span> figuredout, <span class="tag tag-mix">MIX</span> merged.
           </p>
         </div>
@@ -149,8 +146,8 @@
             </div>
             <h3>Product voice wins</h3>
             <p>
-              callpool's uppercase-mono buttons and 2px radius are marketing choices. The hybrid keeps figuredout's
-              buttons, radii and focus rings — and takes callpool's structure, scale and motion.
+              the reference site's uppercase-mono buttons and 2px radius are marketing choices. The hybrid keeps figuredout's
+              buttons, radii and focus rings — and takes the reference site's structure, scale and motion.
             </p>
           </li>
           <li>
@@ -312,7 +309,7 @@
           </div>
           <h2>Cards in a line read as one object.</h2>
           <p class="lede">
-            callpool draws the hairline between cards as a <strong>1px gap over a seam-coloured ground</strong> instead
+            the reference site draws the hairline between cards as a <strong>1px gap over a seam-coloured ground</strong> instead
             of giving each card its own border: no doubled lines where two cards meet, no page showing through the gap.
             The adaptation is the corners — at a 1rem radius the corner cells have to carry the rounding themselves,
             because clipping the frame would slice the hover shadow. Hover a cell in either pane.
@@ -384,7 +381,7 @@
           <div class="spec-row">
             <h4>The hover is a surface change, not a lift</h4>
             <p>
-              callpool lifts a seam cell 2px and covers the sliver of seam ground with the shadow. At a 1rem radius that
+              the reference site lifts a seam cell 2px and covers the sliver of seam ground with the shadow. At a 1rem radius that
               sliver shows at the corners, so the hybrid swaps the translate for
               <code>surface-raised</code> + <code>--shadow-hover</code> + <code>z-index: 1</code>. Standalone cards —
               the ledger, the tiles — still lift.
@@ -723,7 +720,7 @@
           <div class="spec-row">
             <h4>Sage is the recommendation, and it is the conservative one</h4>
             <p>
-              Its neutrals lean the same way callpool's light theme does (<code>#f7f8f7 / #eceeec / #dde1dd</code>), it
+              Its neutrals lean the same way the reference site's light theme does (<code>#f7f8f7 / #eceeec / #dde1dd</code>), it
               agrees with the brand green rather than sitting neutral against it, and it is close enough to today's
               greys that nothing in the product suddenly looks like a different application. Paper is the one with an
               opinion; slate is the one nobody will notice.
@@ -792,7 +789,7 @@
             <h4>The one open question</h4>
             <p>
               The display face. Sentence-case product sans is the default here because it is figuredout's voice, but the
-              condensed-caps cut is what makes callpool look like callpool — toggle it in the top bar and decide. If you
+              condensed-caps cut is what gives the reference site its look — toggle it in the top bar and decide. If you
               want it, it needs a real webfont, not <code>font-stretch: condensed</code> against a system fallback,
               which resolves differently on every machine.
             </p>
@@ -808,7 +805,7 @@
           <div class="spec-row">
             <h4>The art is a placeholder</h4>
             <p>
-              <code>hero-art.png</code> is callpool's mascot, copied in unchanged. It is here because the hero's numbers
+              The hero art is a neutral inline SVG placeholder. It is here because the hero's numbers
               — the <code>-25%</code> overlap and the <code>64%</code> copy offset — are derived from its 890×900 shape.
               Swap in a 1:1 asset of your own and they still hold; a different aspect ratio means recomputing both.
             </p>

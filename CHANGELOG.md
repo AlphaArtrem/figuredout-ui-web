@@ -1,0 +1,66 @@
+# Changelog
+
+All notable changes to `@figuredout/ui-web` are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- MIT licence, with `repository`, `homepage`, `bugs` and `keywords` in `package.json`.
+- GitHub Actions CI: build, tests, Storybook build and `npm pack --dry-run` on pull requests and pushes to `main`.
+- Dependabot for npm and GitHub Actions, weekly, grouped minor and patch updates.
+- Storybook documentation site on GitHub Pages.
+- `.nvmrc` pinning Node 24.
+
+### Changed
+- Install from GitHub for now: `npm install github:AlphaArtrem/figuredout-ui-web`. The package is not on npm yet.
+- Docs moved into Storybook and project memory, and out of the npm tarball (`docs` removed from `files`).
+- The `hybrid-mockup/` hero uses a neutral inline SVG placeholder instead of an image.
+
+### Removed
+- The mascot image from `hybrid-mockup/`.
+
+## [0.2.3] - 2026-09-24
+
+### Fixed
+- `ThemeToggle` switches in one press. It cycled system, light, dark, so from "system" on a light device the first press
+  changed nothing on screen. It now reads `resolvedTheme` and toggles light and dark.
+
+### Changed
+- `ThemeToggle` is an `IconButton` showing only its icon, with an optional `size` (`md` 44px by default, `sm` 36px). It is
+  named for the action and still announces the new state through a live region.
+
+## [0.2.2] - 2026-09-23
+
+### Fixed
+- Chart `Legend` and `StackedBar` screen-reader output: a hidden ": " separates label and value, and ", " separates count
+  and share, so "13" then "3%" is no longer read as "133%". The visual is unchanged.
+- `PageHeader` no longer turns a bare `Button` action into a wrapping flex row, which put an icon above its label at 390px.
+  `Button` carries `flex-nowrap` in its base classes.
+
+## [0.2.1] - 2026-09-23
+
+### Added
+- `Button` takes `iconOnly`, selecting a padding-free square size (36px `sm`, 44px `md`).
+
+### Fixed
+- Icon buttons drew their glyph at 12px (4px at 36px) because `px-0` lost to `Button`'s padding in Tailwind's emit order.
+  Glyphs now draw at the size passed (14-18px across the package). `IconButton` and `NumberField` steppers use `iconOnly`.
+- A loading icon-only button shows the spinner in place of its glyph.
+
+## [0.2.0] - 2026-09-23
+
+Minor release: adds exports and removes none.
+
+### Added
+- Data-visualisation set (chart wrappers, legends, stacked bar).
+- Chat components: full-height pane, bottom-anchored list, bubbles and composer, plus an assistant bubble token and typing keyframe.
+- Navigation and overlays: `SegmentedControl`, Cmd+K `CommandPalette`, phone `BottomNav`, non-modal `Popover` and `NotificationList`.
+- `Kbd` and six new icons.
+
+[Unreleased]: https://github.com/AlphaArtrem/figuredout-ui-web/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/AlphaArtrem/figuredout-ui-web/releases/tag/v0.2.3
+[0.2.2]: https://github.com/AlphaArtrem/figuredout-ui-web/releases/tag/v0.2.2
+[0.2.1]: https://github.com/AlphaArtrem/figuredout-ui-web/releases/tag/v0.2.1
+[0.2.0]: https://github.com/AlphaArtrem/figuredout-ui-web/releases/tag/v0.2.0
