@@ -20,6 +20,8 @@ All notable changes to `@figuredout/ui-web` are documented here. The format foll
 - **Visual change:** no component draws a left accent border any more. `InfoBanner` keeps its soft fill, tinted ring
   and icon; `Card` tones tint the hairline; toned `Table` rows keep their wash; the active `DashboardShell` item keeps
   its fill, colour and weight.
+- `DashboardShell`'s sidebar header no longer repeats the `subtitle` (the top bar keeps it) and pads its title off
+  the top edge.
 
 ### Removed
 - The mascot image from `hybrid-mockup/`.

@@ -50,6 +50,7 @@ describe("DashboardShell", () => {
     expect(within(bar).queryByText("System online")).not.toBeInTheDocument()
 
     expect(within(screen.getByRole("complementary")).getByText("System online")).toBeInTheDocument()
+    expect(within(screen.getByRole("complementary")).queryByText("Paper mode")).not.toBeInTheDocument()
   })
 
   it("calls selection callback for enabled navigation items only", async () => {
