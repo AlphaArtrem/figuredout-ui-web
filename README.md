@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
-    <img src=".github/assets/hero-light.png" alt="FiguredOut UI: a presentational React component library with a four-step surface ladder, shown in light and dark" width="100%">
+    <img src=".github/assets/hero-light.png" alt="FiguredOut UI: a tokenised React and Tailwind component library. Charts, chat, forms, banners and stat tiles from the library, shown as a collage" width="100%">
   </picture>
 </p>
 
