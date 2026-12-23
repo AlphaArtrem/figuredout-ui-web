@@ -12,6 +12,12 @@
 [![CI](https://github.com/AlphaArtrem/figuredout-ui-web/actions/workflows/ci.yml/badge.svg)](https://github.com/AlphaArtrem/figuredout-ui-web/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Storybook](https://img.shields.io/badge/docs-Storybook-ff4785.svg)](https://alphaartrem.github.io/figuredout-ui-web/)
+![React](https://img.shields.io/badge/React-18-087ea4.svg)
+![Tailwind preset](https://img.shields.io/badge/Tailwind-preset-0f766e.svg)
+![Light and dark](https://img.shields.io/badge/themes-light%20%2B%20dark-555.svg)
+![WCAG AA](https://img.shields.io/badge/contrast-WCAG%20AA-2e7d32.svg)
+![Charts](https://img.shields.io/badge/includes-charts-555.svg)
+![Chat](https://img.shields.io/badge/includes-chat-555.svg)
 
 Presentational React + TypeScript components with a Tailwind preset and CSS-variable tokens. Light and dark
 themes run through `next-themes`, charts are built on Recharts, and icons are a curated Phosphor surface. Props

@@ -30,8 +30,9 @@ All notable changes to `@figuredout/ui-web` are documented here. The format foll
 - Docs site: the colour mode starts from the visitor's system setting, and the Theme toolbar now themes the
   whole site (sidebar, toolbar and docs pages), not only the story canvases. The fixed-hex "dark" background
   option is gone; use the Theme toolbar.
-- README hero redrawn from a hidden `Internal/README hero` story: name, pitch and tags on the left, a faded
+- README hero redrawn from a hidden `Internal/README hero` story: name and pitch on the left, a faded
   collage of real components on the right, in light and dark.
+- README badges for React 18, the Tailwind preset, light and dark themes, WCAG AA contrast, charts and chat.
 
 ### Removed
 - The mascot image from `hybrid-mockup/`.

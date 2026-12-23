@@ -9,7 +9,8 @@ import { weeklyData } from "./demo-data"
  * Hidden from the sidebar (`!dev`); screenshot it at 1280x640 in each theme:
  *   iframe.html?id=internal-readme-hero--hero&viewMode=story&globals=theme:light
  *   iframe.html?id=internal-readme-hero--hero&viewMode=story&globals=theme:dark
- * and save as .github/assets/hero-{light,dark}.png. Text sits left, a collage of
+ * and save as .github/assets/hero-{light,dark}.png. Name and pitch sit left (the
+ * tags live in the README as badges, not in the image), a collage of
  * components sits right, tilted a little and faded at its edges, as most
  * component-library banners are laid out. */
 
@@ -21,8 +22,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-const TAGS = ["React", "Tailwind preset", "Light + dark", "WCAG AA", "Charts", "Chat", "MIT"]
 
 const series = [
   { key: "accepted", label: "Accepted" },
@@ -149,11 +148,6 @@ export const Hero: Story = {
         <p className="m-0 max-w-[26rem] text-xl leading-snug text-fg-muted">
           A tokenised React and Tailwind component library for data-heavy products.
         </p>
-        <div className="flex max-w-[28rem] flex-wrap gap-2">
-          {TAGS.map((tag) => (
-            <Badge key={tag}>{tag}</Badge>
-          ))}
-        </div>
       </div>
     </div>
   ),
